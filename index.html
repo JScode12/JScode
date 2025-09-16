@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JosueCode</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      height: 100vh;
+    }
+
+    @keyframes colorChange {
+      0%   { color: #4a90e2; }
+      25%  { color: #50e3c2; }
+      50%  { color: #e94e77; }
+      75%  { color: #f5a623; }
+      100% { color: #4a90e2; }
+    }
+
+    .logo {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      user-select: none;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      background: transparent;
+      cursor: default;
+      animation: colorChange 6s linear infinite;
+    }
+
+    .logo-icon {
+      font-size: 2rem;
+      margin-right: 8px;
+      animation: colorChange 6s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <div class="logo-icon">JSCode</div>
+  </div>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0f1115;
+      --bg-light: #1a1d23;
+      --accent: #4aa8ff;
+      --text-light: #ffffff;
+      --text-dark: #dddddd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      z-index: 0;
+    }
+
+    canvas#bg {
+      position: Fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 8rem 1rem;
+    }
+
+    header.hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    header.hero p {
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #3292e6;
+    }
+
+    section.services {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+
+    section.services h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--text-light);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .grid div {
+      background: #1e2129;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      color: var(--text-light);
+    }
+
+    section.contact {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: var(--bg-dark);
+    }
+
+    section.contact h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    #helpBtn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 3rem;
+      height: 3rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    #helpPanel {
+      position: fixed;
+      bottom: 5rem;
+      right: 1.5rem;
+      width: 300px;
+      max-width: 90%;
+      background: #1e2129;
+      color: #fff;
+      padding: 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 1000;
+    }
+
+    .faq-item button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0.5rem 0;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas de fondo animado -->
+  <canvas id="bg"></canvas>
+
+  <!-- Sección principal -->
+  <header class="hero">
+     <title>JosueCode</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #111;
+      display: fixed;
+      justify-content: fixed;
+      align-items: fixed;
+      font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+      font-size: 5rem;
+      font-weight: bold;
+      background: linear-gradient(270deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: animateColors 6s ease infinite;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes animateColors {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+  </style>
+</head>
+  <h1>JosueCode</h1>
+    <p>
+      Impulsa tu emprendimiento con <span class="accent">tiendas online</span> y <span class="accent">enlaces directos</span>.
+    </p>
+    <a href="#contacto" class="btn">Comienza Hoy</a>
+  </header>
+
+  <!-- Servicios -->
+  <section class="services" id="servicios">
+<h2 style="text-align:center; color:#fff;">Lo que ofrecemos</h2>
+
+<style>
+  body {
+    background: #1a1a1a; /* Fondo general oscuro */
+    font-family: sans-serif;
+  }
+
+  .oferta-box {
+    flex: 1 1 250px;
+    max-width: 300px;
+    background: #2e2e2e;
+    color: #f1f1f1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.4s ease, border 0.4s ease;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .oferta-box:hover {
+    transform: scale(1.03);
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Línea sutil reluciente */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); /* Resplandor blanco suave */
+  }
+
+  .grid-ofertas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .oferta-box h3 {
+    margin-top: 0;
+  }
+
+  .oferta-box p {
+    color: #ccc;
+  }
+</style>
+
+<div class="grid-ofertas">
+
+  <div class="oferta-box">
+    <h3>🛍️ Tiendas Online</h3>
+    <p>Diseños modernos y listos para vender. Ideal para destacar tus productos.</p>
+  </div>
+
+  <div class="oferta-box">
+    <h3>🔗 Enlaces Directos</h3>
+    <p>Conecta con tus clientes en WhatsApp, Instagram y más con un solo clic.</p>
+  </div>
+
+  <div class="oferta-box">
+    <h3>📲 Botón de WhatsApp</h3>
+    <p>Recibe mensajes directos con un botón listo para copiar y pegar donde quieras.</p>
+  </div>
+
+  <div class="oferta-box">
+    <h3>💼 Tarjeta Digital</h3>
+    <p>Una mini web con tus redes, contacto y servicios. Perfecta para compartir.</p>
+  </div>
+
+  <div class="oferta-box">
+    <h3>🌐 Landing Page</h3>
+    <p>Una sola página profesional con todo lo que tu cliente necesita saber.</p>
+  </div>
+
+</div>
+
+
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contact">
+    <h2>Hablemos de tu proyecto</h2>
+    <p>Cuéntanos tu idea y la hacemos realidad.</p>
+    
+    <a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=josueastudillo20033@gmail.com&su=Nombre%20de%20Su%20%22Negocio%22%20%2B%20Creacion%20de%20pagina%20web&body=Por%20favor%2C%20describa%20el%20tipo%20de%20negocio%20y%20brinde%20una%20breve%20explicaci%C3%B3n%20sobre%20su%20actividad%20para%20que%20podamos%20crear%20una%20p%C3%A1gina%20web%20acorde%20a%20sus%20necesidades.%20Adem%C3%A1s%2C%20proporcione%20una%20forma%20de%20contacto%2C%20ya%20sea%20un%20n%C3%BAmero%20telef%C3%B3nico%2C%20correo%20electr%C3%B3nico%20o%20cualquier%20otro%20medio%20para%20poder%20comunicarnos%20con%20usted.%0A%0AEn%20el%20apartado%20de%20%E2%80%98Negocio%E2%80%99%2C%20reemplace%20%C3%BAnicamente%20el%20texto%20escrito%20con%20el%20nombre%20de%20su%20emprendimiento."
+  target="_blank" rel="noopener" class="btn-contact"
+  style="
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #4a90e2, #50e3c2);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.6);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  "
+  onmouseover="this.style.background='linear-gradient(45deg, #e94e77, #f5a623)'; this.style.boxShadow='0 6px 20px rgba(233, 78, 119, 0.7)';"
+  onmouseout="this.style.background='linear-gradient(45deg, #4a90e2, #50e3c2)'; this.style.boxShadow='0 4px 15px rgba(74, 144, 226, 0.6)';"
+>
+  contáctanos
+</a>
+  </section>
+
+  <!-- Botón flotante de ayuda -->
+  <button id="helpBtn" aria-label="Botón de ayuda">💬</button>
+
+  <!-- Script de partículas animadas con cambio de color -->
+  <script>
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let hue = 200;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Cambiar el color cada segundo
+    setInterval(() => {
+      hue = (hue + 20) % 360;
+    }, 1000);
+
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = `hsla(${hue}, 100%, 70%, 0.5)`;
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+  <!-- Script del panel de ayuda -->
+  <script>
+    const helpBtn = document.getElementById('helpBtn');
+    const helpPanel = document.createElement('div');
+    helpPanel.id = 'helpPanel';
+    document.body.appendChild(helpPanel);
+
+    const faqs = [
+      {
+        q: '¿Cómo puedo contratar el servicio?',
+        a: 'contáctanos con el boton de abajo y te llevara al gmail con el que utilizamos para que nos contacten'
+      },
+      {
+        q: '¿Puedo añadir mi tienda online?',
+        a: 'Sí, creamos tiendas con diseño personalizado.'
+      },
+      {
+        q: '¿Incluyen enlaces a mis redes?',
+        a: 'Claro, enlazamos WhatsApp, Instagram, etc., en tu web.'
+      }
+    ];
+
+    faqs.forEach((item) => {
+      const container = document.createElement('div');
+      container.classList.add('faq-item');
+
+      const btn = document.createElement('button');
+      btn.classList.add('faq-question');
+      btn.textContent = item.q;
+
+      const answer = document.createElement('div');
+      answer.classList.add('faq-answer');
+      answer.textContent = item.a;
+
+      btn.onclick = () => {
+        const isVisible = answer.style.display === 'block';
+        document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+        if (!isVisible) answer.style.display = 'block';
+      };
+
+      container.appendChild(btn);
+      container.appendChild(answer);
+      helpPanel.appendChild(container);
+    });
+
+    helpBtn.onclick = () => {
+      helpPanel.style.display = helpPanel.style.display === 'flex' ? 'none' : 'flex';
+    };
+  </script>
+</body>
+</html>
